@@ -21,6 +21,7 @@ from ..models import AgentStep, AnalysisRun, Document, Message, Project
 from .ai import ai_service
 from .extraction import detect_kind
 from . import generation
+from .generation import detect_inline_report_request
 from .sandbox import run_analysis
 
 logger = logging.getLogger("finance_copilot.agent")
@@ -93,6 +94,9 @@ def run_agent(db: Session, project_id: str, request: str) -> Iterator[str]:
         # come back as a graph in the chat.
         gen = generation.detect_generation_request(request)
         is_generation = bool(gen and context.strip())
+        # Inline report: user wants a full written report in the chat reply, not
+        # a file. The answer prompt is switched to report mode for this.
+        is_inline_report = (not is_generation) and detect_inline_report_request(request)
 
         plan = _build_plan(request, doc_names, bool(context.strip()))
         if is_generation:
@@ -192,9 +196,21 @@ def run_agent(db: Session, project_id: str, request: str) -> Iterator[str]:
         yield sse("answer_start", {"run_id": run.id})
         full: list[str] = []
         try:
-            for token in ai_service.stream_answer(request, context, calc_output, history):
-                full.append(token)
-                yield sse("answer_delta", {"text": token})
+            if is_inline_report:
+                # Write the full report as the answer, not a file. Use the same
+                # structured prompt as the document generator but stream it so the
+                # user sees the text appear word by word in the conversation.
+                report_text = ai_service.write_report(
+                    generation.DEFAULT_INSTRUCTION, context, calc_output or ""
+                ).strip()
+                report_text = report_text or "No report could be produced from the available data."
+                for token in _tokenize(report_text):
+                    full.append(token)
+                    yield sse("answer_delta", {"text": token})
+            else:
+                for token in ai_service.stream_answer(request, context, calc_output, history):
+                    full.append(token)
+                    yield sse("answer_delta", {"text": token})
         except Exception:  # noqa: BLE001
             logger.exception("Streaming answer failed, falling back to a single write")
 

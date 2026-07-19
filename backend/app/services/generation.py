@@ -237,14 +237,33 @@ def _summary_message(artifacts, kinds, scope, matched) -> str:
 
 
 def detect_generation_request(text: str) -> dict | None:
-    """Heuristically detect a document request in a chat or voice message.
+    """Detect a request to produce a downloadable deliverable file.
 
-    Returns {kinds, scope} or None. Kept conservative so ordinary questions are
-    not misread as generation requests.
+    Returns {kinds, scope} or None. Returns None when the user wants the report
+    written inline in the conversation instead of as a file (e.g. "in chat",
+    "in this conversation", "as markdown here", "write it out", "show me").
     """
     if not text:
         return None
     low = text.lower()
+
+    # Explicit in-chat signals: the user wants the content as a reply, not a
+    # file. Return None so the agent writes it as its streaming answer.
+    inline_signals = (
+        "in chat", "in this conversation", "in the conversation", "in the chat",
+        "as markdown", "as text", "as a text", "write it out", "write out",
+        "write it here", "show me the report", "show the report",
+        "not a pdf", "not pdf", "not a file", "not a document",
+        "in your response", "in your reply", "directly", "right here",
+        "just write", "just show",
+    )
+    if any(s in low for s in inline_signals):
+        return None
+
+    # "markdown" alone without a delivery format means inline.
+    if "markdown" in low and not any(k in low for k in ("pdf", "docx", "word", "excel", "xlsx", "csv")):
+        return None
+
     verbs = ("generate", "create", "produce", "make", "build", "prepare", "export", "draft", "give me")
     nouns = ("report", "memo", "document", "deliverable", "excel", "spreadsheet",
              "workbook", "model", "csv", "pdf", "word doc", "pack", "package")
@@ -268,6 +287,32 @@ def detect_generation_request(text: str) -> dict | None:
 
     scope = _detect_scope(text)
     return {"kinds": kinds, "scope": scope}
+
+
+def detect_inline_report_request(text: str) -> bool:
+    """Return True when the user wants a full written report in the chat reply.
+
+    Covers phrasing like "create a markdown report", "write a report here",
+    "give me a text report", "summarize as a report", "write a financial report",
+    as opposed to asking a question that happens to mention the word 'report'.
+    The caller is responsible for passing inline context into the answer prompt.
+    """
+    if not text:
+        return False
+    low = text.lower()
+    write_verbs = (
+        "create", "write", "generate", "make", "produce", "draft",
+        "give me", "show me", "write out", "write up",
+    )
+    report_nouns = ("report", "summary", "analysis", "breakdown", "overview", "writeup", "write-up")
+    has_verb = any(v in low for v in write_verbs)
+    has_noun = any(n in low for n in report_nouns)
+    if not (has_verb and has_noun):
+        return False
+    # Already routed to a file — not inline.
+    if detect_generation_request(text) is not None:
+        return False
+    return True
 
 
 def _detect_scope(text: str) -> str | None:
