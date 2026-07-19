@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 760" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#10A37F"/><stop offset="100%" stop-color="#0B7A5F"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#0D0D0D" flood-opacity="0.08"/></filter>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#8A8A8A"/></marker>
+    <marker id="ag" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#10A37F"/></marker>
+  </defs>
+  <rect width="1500" height="760" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1500" height="8" fill="url(#ac)"/>
+  <text x="60" y="66" font-size="27" font-weight="700" fill="#0D0D0D">Voice architecture</text>
+  <text x="60" y="94" font-size="16" fill="#6B6B6B">Grounded, low latency, and able to act, without the API key ever touching the browser</text>
+
+  <!-- Column headers -->
+  <text x="230" y="150" font-size="13" font-weight="700" fill="#8A8A8A" text-anchor="middle">BROWSER</text>
+  <text x="700" y="150" font-size="13" font-weight="700" fill="#8A8A8A" text-anchor="middle">FINANCE COPILOT BACKEND</text>
+  <text x="1230" y="150" font-size="13" font-weight="700" fill="#8A8A8A" text-anchor="middle">OPENAI REALTIME</text>
+  <line x1="430" y1="165" x2="430" y2="700" stroke="#E5E5E5" stroke-dasharray="4 4"/>
+  <line x1="990" y1="165" x2="990" y2="700" stroke="#E5E5E5" stroke-dasharray="4 4"/>
+
+  <!-- Browser -->
+  <g filter="url(#sh)"><rect x="90" y="185" width="280" height="90" rx="12" fill="#0D0D0D"/></g>
+  <text x="230" y="228" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">VoicePanel (WebRTC)</text>
+  <text x="230" y="252" font-size="12" fill="#C9C9C9" text-anchor="middle">mic audio, data channel</text>
+
+  <!-- Backend voice session -->
+  <g filter="url(#sh)"><rect x="480" y="185" width="420" height="150" rx="12" fill="#F7F7F5" stroke="#E5E5E5"/></g>
+  <text x="500" y="214" font-size="15" font-weight="600" fill="#0D0D0D">1. Mint ephemeral session</text>
+  <text x="500" y="240" font-size="12.5" fill="#6B6B6B">Loads the project's extracted data and summaries</text>
+  <text x="500" y="262" font-size="12.5" fill="#6B6B6B">Injects them into the analyst instructions (grounding)</text>
+  <text x="500" y="284" font-size="12.5" fill="#6B6B6B">Declares the generate_document tool</text>
+  <text x="500" y="312" font-size="12.5" fill="#10A37F" font-weight="600">Returns a short lived client secret only</text>
+
+  <!-- Realtime -->
+  <g filter="url(#sh)"><rect x="1050" y="185" width="360" height="90" rx="12" fill="#F7F7F5" stroke="#E5E5E5"/></g>
+  <text x="1230" y="223" font-size="15" font-weight="600" fill="#0D0D0D" text-anchor="middle">Realtime model</text>
+  <text x="1230" y="248" font-size="12" fill="#6B6B6B" text-anchor="middle">speech in, speech out, tool calls</text>
+
+  <!-- Flow arrows -->
+  <path d="M230,275 L230,300 L478,300" fill="none" stroke="#8A8A8A" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="300" y="293" font-size="11" fill="#8A8A8A">request session</text>
+  <path d="M480,320 L232,320 L232,300" fill="none" stroke="#10A37F" stroke-width="1.5" marker-end="url(#ag)"/>
+  <text x="300" y="337" font-size="11" fill="#10A37F">client secret</text>
+
+  <!-- WebRTC direct -->
+  <g filter="url(#sh)"><rect x="90" y="380" width="280" height="70" rx="12" fill="#FFFFFF" stroke="#E5E5E5"/></g>
+  <text x="230" y="410" font-size="13.5" font-weight="600" fill="#0D0D0D" text-anchor="middle">2. WebRTC handshake</text>
+  <text x="230" y="432" font-size="11.5" fill="#6B6B6B" text-anchor="middle">peer connection, SDP offer</text>
+  <path d="M370,415 L1048,415" fill="none" stroke="#10A37F" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="700" y="405" font-size="12" fill="#10A37F" text-anchor="middle">direct audio, browser to model (low latency)</text>
+
+  <!-- Conversation loop -->
+  <g filter="url(#sh)"><rect x="1050" y="380" width="360" height="120" rx="12" fill="#0D0D0D"/></g>
+  <text x="1230" y="412" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">3. Grounded conversation</text>
+  <text x="1070" y="440" font-size="12" fill="#C9C9C9">Answers from the injected figures</text>
+  <text x="1070" y="462" font-size="12" fill="#C9C9C9">Emits transcripts on the data channel</text>
+  <text x="1070" y="484" font-size="12" fill="#C9C9C9">Calls generate_document when asked</text>
+
+  <!-- Tool call back to backend -->
+  <path d="M1050,470 C960,470 960,560 902,560" fill="none" stroke="#8A8A8A" stroke-width="1.5" marker-end="url(#a)"/>
+  <g filter="url(#sh)"><rect x="480" y="520" width="420" height="120" rx="12" fill="#F7F7F5" stroke="#E5E5E5"/></g>
+  <text x="500" y="550" font-size="14" font-weight="600" fill="#0D0D0D">4. Tool call handled in the browser</text>
+  <text x="500" y="576" font-size="12.5" fill="#6B6B6B">Data channel delivers generate_document(kinds, scope)</text>
+  <text x="500" y="598" font-size="12.5" fill="#6B6B6B">Browser calls the artifacts API, one analysis, many files</text>
+  <text x="500" y="620" font-size="12.5" fill="#10A37F" font-weight="600">Result handed back so the analyst confirms out loud</text>
+
+  <path d="M480,560 L372,560" fill="none" stroke="#8A8A8A" stroke-width="1.5" marker-end="url(#a)"/>
+  <g filter="url(#sh)"><rect x="90" y="520" width="280" height="120" rx="12" fill="#FFFFFF" stroke="#E5E5E5"/></g>
+  <text x="230" y="550" font-size="13.5" font-weight="600" fill="#0D0D0D" text-anchor="middle">5. Deliverables appear</text>
+  <text x="230" y="576" font-size="11.5" fill="#6B6B6B" text-anchor="middle">Toast notification</text>
+  <text x="230" y="596" font-size="11.5" fill="#6B6B6B" text-anchor="middle">Files in the panel</text>
+  <text x="230" y="616" font-size="11.5" fill="#6B6B6B" text-anchor="middle">Transcript saved</text>
+
+  <text x="750" y="720" font-size="12.5" fill="#8A8A8A" text-anchor="middle">The browser talks audio directly to the model for latency, while the backend owns the key, the grounding, and the ability to produce real documents.</text>
+</svg>

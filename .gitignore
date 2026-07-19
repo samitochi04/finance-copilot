@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Node
+node_modules/
+dist/
+# Env and data
+.env
+data/
+*.log
+
+sample_data
+
+docker-compose.yml
+docker-compose.prod.yml

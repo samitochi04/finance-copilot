@@ -1,0 +1,99 @@
+# Coolify deployment for Finance Copilot.
+#
+# In Coolify: New Resource -> Docker Compose -> point at this repo and set the
+# compose file to docker-compose.coolify.yml. Coolify puts every service on one
+# shared network (so they reach each other by name), respects depends_on plus
+# healthchecks, and persists the named volumes.
+#
+# Only the frontend is public. It serves the built app and reverse proxies /api
+# to the backend over the internal network, so the API and database never get a
+# public URL. The magic variable SERVICE_FQDN_FRONTEND_80 tells Coolify to route
+# your domain to the frontend on port 80 and to generate the Traefik labels for
+# you. Set the domain in the Coolify UI, or let Coolify assign a wildcard one.
+#
+# Set these in the Coolify Environment Variables tab before the first deploy:
+#   OPENAI_API_KEY            your key (leave blank to run in demo mode)
+#   SECRET_KEY                a long random string (openssl rand -hex 32)
+#   OPENAI_MODEL              gpt-5.6            (or the model your key exposes)
+#   OPENAI_CODE_MODEL         gpt-5.6-codex
+#   OPENAI_REALTIME_MODEL     gpt-5.6-realtime
+#   OPENAI_VOICE             alloy
+#   SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, SMTP_FROM  (optional; blank
+#                            prints login codes to the backend logs)
+# POSTGRES_PASSWORD is generated for you by Coolify via SERVICE_PASSWORD_DB.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: finance
+      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_DB}
+      POSTGRES_DB: finance_copilot
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U finance -d finance_copilot -q"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+    # Internal only: reached by the frontend proxy at http://backend:8000.
+    expose:
+      - "8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg2://finance:${SERVICE_PASSWORD_DB}@db:5432/finance_copilot
+      ENVIRONMENT: production
+      SECRET_KEY: ${SECRET_KEY}
+      UPLOAD_DIR: /data/uploads
+      ARTIFACT_DIR: /data/artifacts
+      # The app is same origin behind the frontend proxy, so this is mostly a
+      # formality; set it to your public URL if you enable strict CORS.
+      FRONTEND_ORIGIN: ${SERVICE_URL_FRONTEND_80:-http://localhost}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-5.6}
+      OPENAI_CODE_MODEL: ${OPENAI_CODE_MODEL:-gpt-5.6-codex}
+      OPENAI_REALTIME_MODEL: ${OPENAI_REALTIME_MODEL:-gpt-5.6-realtime}
+      OPENAI_VOICE: ${OPENAI_VOICE:-alloy}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-Finance Copilot <no-reply@financecopilot.app>}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-40}
+    volumes:
+      - filedata:/data
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request;urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      target: prod
+    environment:
+      # Public entry point. Coolify generates the domain and Traefik routing for
+      # port 80 from this magic variable. Set a custom domain in the UI if you
+      # want one instead of the generated wildcard.
+      SERVICE_FQDN_FRONTEND_80: /
+    expose:
+      - "80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  filedata:

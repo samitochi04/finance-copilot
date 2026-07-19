@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #0d0d0d;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Calm, quiet scrollbars in keeping with the visual identity */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #e5e5e5;
+  border-radius: 999px;
+  border: 3px solid #ffffff;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #dadada;
+}
+
+/* Animated thinking dots for the AI status line */
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0.2; }
+  40% { opacity: 1; }
+}
+.dot {
+  animation: blink 1.4s infinite both;
+}
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+
+.prose-fc p { margin: 0 0 12px; line-height: 1.6; }
+.prose-fc h1, .prose-fc h2, .prose-fc h3 { font-weight: 600; margin: 20px 0 8px; }
+
+/* Insights dashboard toolbar buttons */
+.dash-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid #E5E5E5;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  color: #6B6B6B;
+  background: #FFFFFF;
+  transition: background-color 0.15s, color 0.15s;
+}
+.dash-btn:hover { background: #F7F7F5; color: #0D0D0D; }
+
+/* Chat markdown spacing (renderer already sets most inline styles) */
+.fc-markdown table { font-variant-numeric: tabular-nums; }
+.fc-markdown > *:first-child { margin-top: 0; }
