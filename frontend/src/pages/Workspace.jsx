@@ -161,7 +161,7 @@ export default function Workspace() {
       ...b,
       messages: [...b.messages, { id: `tmp-${Date.now()}`, role: "user", content: message }],
     }));
-    setLive({ steps: [], code: "", calc: "", answering: false, answer: "", chart: null, error: "" });
+    setLive({ steps: [], code: "", calc: "", answering: false, answer: "", chart: null, error: "", status: "Starting analysis..." });
 
     try {
       await streamChat(activeId, message, (evt) => {
@@ -171,19 +171,26 @@ export default function Workspace() {
           switch (evt.event) {
             case "plan":
               next.steps = evt.data.steps.map((s) => ({ ...s, status: "pending" }));
+              next.status = "Planning the workflow...";
               break;
-            case "step_update":
+            case "step_update": {
               next.steps = next.steps.map((s) =>
                 s.id === evt.data.id
                   ? { ...s, status: evt.data.status, label: evt.data.label || s.label }
                   : s
               );
+              // Find the currently running step and surface its label.
+              const running = next.steps.find((s) => s.status === "running");
+              if (running) next.status = running.label + "...";
               break;
+            }
             case "code":
               next.code = evt.data.code;
+              next.status = "Codex wrote the analysis script. Running it...";
               break;
             case "calc":
               next.calc = evt.data.output;
+              next.status = "Calculations verified. Drafting the answer...";
               break;
             case "chart":
               next.chart = evt.data.chart;
@@ -191,16 +198,18 @@ export default function Workspace() {
             case "error":
               next.error = evt.data.message;
               next.answering = false;
+              next.status = "";
               break;
             case "answer_start":
               next.answering = true;
               next.answer = "";
+              next.status = "";
               break;
             case "answer_delta":
               next.answer = cur.answer + evt.data.text;
+              next.status = "";
               break;
             case "artifact":
-              // The analyst generated a document in chat. Surface it right away.
               pushToast({
                 kind: "file",
                 title: "Document ready",

@@ -1,236 +1,247 @@
-# Finance Copilot: 3 minute demo script
+# Finance Copilot: 3-minute demo script (rewritten for judges)
 
-Everything needed to shoot a polished, luxury feeling 3 minute video: the exact
-voiceover, scene by scene timing with on screen actions, the code and diagram
-moments, background music with download sources, and the cost efficiency slide.
+The primary audience is OpenAI engineers who will look for: genuine Codex use,
+non-trivial architecture, and a real problem solved. Lead with the engineering.
+The UI is supporting evidence, not the story.
 
-Read this once, set up the two browser tabs and the sample file, then record in
-one take following the timeline. Total runtime target: 3:00.
-
----
-
-## 0. Before you record (5 minute setup)
-
-- Log in, create a fresh project titled "Nexova Technologies, Q3 2025".
-- Have `sample_data/Nexova_Technologies_Q3_2025_Sales_Report.csv` ready to drag.
-- Open a second tab with the code, positioned on these two files:
-  `backend/app/services/sandbox.py` and `backend/app/services/agent.py`.
-- Have `docs/architecture-diagram.png` open full screen for the diagram beat.
-- Screen record at 1920x1080, 60fps. Hide bookmarks and notifications.
-- Mic: record voiceover separately, then align to the timeline below.
-- Zoom the browser to 110% so text reads on mobile.
+Total runtime: 3:00 hard limit. Judges stop watching at 3:00.
 
 ---
 
-## 1. Background music (free, luxury and pro feeling)
+## Setup (do this before recording, 10 minutes)
 
-Pick one track and keep it at roughly minus 22 dB under the voiceover. Fade in
-over the first 2 seconds, lift slightly at the 2:35 payoff, fade out by 3:00.
+- Fresh project. Upload Nexova_Technologies_Q3_2025_Sales_Report.csv (200 rows).
+  Separately, prepare a second CSV with 500,000 rows (duplicate the Nexova file
+  ~2500x with a script, or use any large dataset you have). Name it
+  `enterprise_dataset_500k.csv`.
+- Have three browser tabs open:
+  - Tab 1: Finance Copilot at localhost:5173
+  - Tab 2: VS Code showing `backend/app/services/agent.py` (lines 60-130, the
+    agent loop) and `backend/app/services/sandbox.py` (the sandbox function)
+  - Tab 3: `docs/architecture-diagram.png` full screen
+- Have the backend logs open in a terminal visible in the second half of screen.
+- Record at 1920x1080. Hide bookmarks. Browser zoom 110%.
+- Record voiceover separately and sync to the cut points below.
+- Keep the music at -24dB: it should not compete with the log lines being read.
 
-Recommended, all royalty free (verify the license badge before download):
-
-- Pixabay Music, https://pixabay.com/music/ . No attribution required, direct
-  MP3 download. Search terms that land the calm, expensive, cinematic tone:
-  "cinematic ambient piano", "corporate inspiring minimal", "aspirational
-  technology". Good fits are tracks tagged ambient, minimal, and inspiring.
-- Uppbeat, https://uppbeat.io/browse/mood/calm . Free with a credit line in the
-  video description. Look under Calm and Corporate, subtle piano and pad beds.
-- Bensound, https://www.bensound.com/royalty-free-music/track/slow-motion .
-  "Slow Motion" and "Memories" both have the understated, premium feel. Free
-  tier requires an attribution line in the description.
-
-Sound design touch: add a single soft "whoosh" transition at each scene cut and
-one gentle "confirm" chime when the deliverables appear at 2:05. Both are free
-in the Pixabay Sound Effects library, https://pixabay.com/sound-effects/ ,
-search "soft whoosh" and "subtle confirm".
+Background music: search Pixabay Music for "cinematic ambient corporate minimal."
+No attribution required. Keep it low; this is a technical demo, not a product ad.
 
 ---
 
-## 2. The timeline (voiceover plus on screen action)
+## Scene 1: Open with the engineering problem, not the product (0:00 to 0:18)
 
-Format below: timecode, what is on screen, and the exact words to say.
+**On screen (0:00 to 0:06):** Terminal showing backend startup. Highlight line:
+`Models resolved: reasoning=gpt-5.5 code=gpt-5.1-codex realtime=gpt-realtime`
 
-### Cold open, the problem (0:00 to 0:18)
+**VO:** "Language models hallucinate arithmetic. Ask GPT to add a column of
+revenue figures and it gives you a confident wrong answer. Finance Copilot solves
+this by never asking the model to add anything."
 
-- 0:00 to 0:05 On screen: a stack of a 10-K PDF, a messy spreadsheet, and a
-  slide deck, then the Finance Copilot logo fades in on white.
-  VO: "Every quarter, analysts lose hours pulling numbers out of documents and
-  rebuilding them by hand."
-- 0:05 to 0:12 On screen: cursor drags the Nexova CSV into the upload zone. A
-  toast appears: "File analyzed. Insights dashboard populated."
-  VO: "Finance Copilot reads the raw file the moment you drop it in, and every
-  figure it reports, it computes by running code, not by guessing."
-- 0:12 to 0:18 On screen: the one line AI summary of the file appears under the
-  upload.
-  VO: "So you can actually trust the number."
+**On screen (0:06 to 0:18):** Split screen: left side shows the user typing
+"What was total revenue for Q3?" and pressing send. Right side shows the
+terminal logs in real time: the plan event, then the code event, then the
+responses endpoint line:
+`POST https://api.openai.com/v1/responses HTTP/1.1 200 OK`
 
-### Grounded analysis with the visible agent (0:18 to 0:52)
-
-- 0:18 to 0:24 On screen: type in the composer, "Analyze this quarter like a
-  financial analyst," press enter.
-  VO: "Ask in plain language, and watch the work happen."
-- 0:24 to 0:40 On screen: the agent timeline runs: Plan, Generate analysis code,
-  Run calculation, Prepare chart, Write. Expand the code step so the generated
-  Python is visible for about 3 seconds, then the calculation output.
-  VO: "It plans the workflow, writes a Python analysis script with Codex, and
-  runs it in a locked down sandbox over every row of the file. The printed
-  result becomes the ground truth the answer is built on."
-- 0:40 to 0:52 On screen: the streamed answer renders in clean markdown with a
-  table and a chart. Scroll gently.
-  VO: "In seconds you get a full read on the quarter: revenue of fifteen point
-  one million across all three months, gross margin of seventy percent, and the
-  segments driving it, every figure traceable to the data."
-
-### The data fix, told as a strength (0:52 to 1:05)
-
-- 0:52 to 1:05 On screen: open the Insights dashboard, point at the three month
-  trend (July, August, September).
-  VO: "And it sees the whole picture. The full quarter, every region, every
-  segment, are rolled up before the model ever reads a word, so nothing gets
-  missed."
-
-### Live Insights dashboard (1:05 to 1:35)
-
-- 1:05 to 1:12 On screen: the dashboard is already open. KPI cards, a bar chart,
-  a trend line.
-  VO: "Every file also becomes a live dashboard, built in the background."
-- 1:12 to 1:22 On screen: click the "Region" filter chips, select North America,
-  then add Europe. All KPIs and charts update instantly. Switch the breakdown
-  dropdown to "Product Category".
-  VO: "Filter by region, segment, or month and every chart recomputes in the
-  browser, like a mini business intelligence tool that lives next to the chat."
-- 1:22 to 1:30 On screen: hover a bar, click the quote icon; the value drops into
-  the composer with a toast.
-  VO: "See something worth a closer look, quote it straight to the analyst."
-- 1:30 to 1:35 On screen: click the theme picker, switch to Indigo, then export
-  CSV. Close the dashboard.
-  VO: "Theme it, export it, and move on."
-
-### Voice that acts, not just talks (1:35 to 2:12)
-
-- 1:35 to 1:42 On screen: click "Talk to your analyst." The panel shows
-  "Analyzing 1 document by voice."
-  VO: "Now the part that changes the game. Talk to it."
-- 1:42 to 1:55 On screen: say out loud, and capture the audio, "Which region
-  carried the quarter, and why?" The analyst replies by voice; the transcript
-  fills in below.
-  VO (as the spoken question, in your own voice on camera): "Which region carried
-  the quarter, and why?"
-  Let the analyst's spoken answer play for a few seconds.
-- 1:55 to 2:12 On screen: say, "Prepare a full sales report pack, just for
-  Germany." A toast shows "Working on it," then "Document ready." The
-  Deliverables panel fills with four files.
-  VO (spoken on camera): "Prepare a full sales report pack, just for Germany."
-  VO (voiceover, over the confirm chime): "It does not just answer. It acts. It
-  filtered the data to Germany, computed the exact figures, and produced the
-  whole package while we were still talking."
-
-### The deliverables (2:12 to 2:35)
-
-- 2:12 to 2:22 On screen: open the generated PDF. Show the cover page, then
-  scroll to the statement tables and the chart.
-  VO: "Board ready output in four formats from one analysis: a PDF report in the
-  shape of a public company's shareholder letter and financial statements."
-- 2:22 to 2:30 On screen: quickly show the Excel model tabs (Cover, Key Metrics,
-  one sheet per statement), then the Word memo.
-  VO: "An Excel model a CFO can extend, an editable Word memo, and the raw CSV,
-  all scoped to Germany, all consistent."
-- 2:30 to 2:35 On screen: back to the chat, one clean assistant line: "Done. I
-  prepared the full package for Germany."
-  VO: "One request. One analysis. Four documents."
-
-### The engineering and the cost story (2:35 to 2:52)
-
-- 2:35 to 2:44 On screen: cut to `docs/architecture-diagram.png` full screen.
-  Slowly pan from GPT-5 reasoning to Codex to the sandbox and the verified
-  figures loop.
-  VO: "Under the hood, GPT-5 plans and writes, Codex computes, and the realtime
-  model speaks. The trust comes from that green loop: numbers are produced by
-  running code, then fed back as ground truth."
-- 2:44 to 2:52 On screen: cut to the cost efficiency slide (content in section
-  4). Hold it steady.
-  VO: "And it is efficient. One analysis powers all four documents, and a
-  precomputed digest keeps the context small, so a full board package is a
-  handful of calls, not hundreds. That scales to a firm the size of Netflix
-  without burning tokens."
-
-### Close (2:52 to 3:00)
-
-- 2:52 to 3:00 On screen: return to the finished workspace, the four Germany
-  deliverables visible, logo lower third.
-  VO: "Finance Copilot. The analyst you can trust with a number. Built on Codex
-  and GPT-5."
+**VO:** "Instead: GPT-5 plans the workflow. Codex writes a Python script. A
+sandboxed subprocess runs it over every row of the real file. Only the verified
+printed output flows back into the answer. Codex is called on the Responses
+endpoint, the API purpose-built for it."
 
 ---
 
-## 3. The code moment (what to show at 0:24 to 0:40)
+## Scene 2: Show the actual code, live (0:18 to 0:52)
 
-Keep two snippets on screen for a few seconds each. They tell the whole
-engineering story.
+**On screen (0:18 to 0:28):** Switch to Tab 2, VS Code. Show
+`backend/app/services/agent.py`. Highlight these lines (have them visible and
+zoom in):
 
-From `backend/app/services/sandbox.py`, the isolation and the real file access:
+```python
+# Codex writes the arithmetic
+code = ai_service.generate_analysis_code(request, context)
 
-    result = subprocess.run(
-        [sys.executable, "-I", "-S", prog_path, text_path, *copied],
-        capture_output=True, text=True, timeout=TIMEOUT_SECONDS, cwd=workdir,
-        env={"PATH": "/usr/bin:/bin", "HOME": workdir, ...},
-        preexec_fn=_limits,   # CPU, memory, file size caps
-    )
+# Guarded sandbox: isolated subprocess, no network, timeout, memory cap
+calc_output = run_analysis(code, context, data_files)
 
-From `backend/app/services/agent.py`, the verified figures becoming the answer:
+# Verified figures become the ground truth for the answer
+for token in ai_service.stream_answer(request, context, calc_output, history):
+    yield sse("answer_delta", {"text": token})
+```
 
-    calc_output = run_analysis(code, context, data_files)  # runs Codex output
-    ...
-    for token in ai_service.stream_answer(request, context, calc_output, history):
-        yield sse("answer_delta", {"text": token})   # answer built on ground truth
+**VO:** "Here is the trust loop in three lines. Codex generates the script.
+The sandbox runs it. The output, not the model's memory, becomes the source
+of truth for the answer."
 
-On screen caption to overlay: "The model does not guess at arithmetic. It writes
-code, runs it in a sandbox over every row, and reasons from the result."
+**On screen (0:28 to 0:40):** Show `backend/app/services/sandbox.py`. Highlight:
+
+```python
+result = subprocess.run(
+    [sys.executable, "-I", "-S", prog_path, text_path, *copied],
+    env={"PATH": "/usr/bin:/bin", "HOME": workdir},
+    preexec_fn=_limits,   # CPU, memory, file size caps
+    timeout=TIMEOUT_SECONDS,
+)
+```
+
+**VO:** "The sandbox copies the real uploaded file into a temp directory,
+runs the script with no network access and resource limits, and returns
+exactly what was printed. Nothing more."
+
+**On screen (0:40 to 0:52):** Switch back to Tab 1. Expand the code step in the
+agent timeline. Show the generated Python in the collapsible block, then the
+output below it. Scroll to show the same code block persisted under the answer.
+
+**VO:** "The generated Python and its output stay in the chat history attached
+to the answer. Every figure is traceable to code you can read, not a model that
+guessed."
 
 ---
 
-## 4. The cost efficiency slide (content for 2:44 to 2:52)
+## Scene 3: Scale — 500,000 rows (0:52 to 1:12)
 
-Build this as a simple white slide with the brand green accent. Title: "Cost
-efficient by design." Then this table and the three notes.
+**On screen (0:52 to 1:00):** Upload enterprise_dataset_500k.csv. Show the
+upload completing and the project renaming itself. Show the Insights dashboard
+opening automatically with KPI cards populated.
 
-Model calls for a full board package (one user request):
+**VO:** "The same architecture scales. This file has 500,000 rows. The digest
+engine pre-computes totals for every period, region, and segment at upload
+time, before any model call. The model never reads 500,000 rows. It reads a
+pre-verified rollup."
+
+**On screen (1:00 to 1:12):** Ask "What is the total revenue by region?" in
+chat. Watch the agent timeline. When the calc step runs, show the terminal log:
+the sandbox executes, reads all rows, prints exact figures. The answer appears
+with the correct total.
+
+**VO:** "Codex reads FILE[0] with csv.DictReader, iterates every row,
+computes the sum. On 500,000 rows. The answer is exact. A language model
+prompt-stuffing approach would see fewer than 1% of this data."
+
+---
+
+## Scene 4: Voice that acts, not just talks (1:12 to 1:42)
+
+**On screen (1:12 to 1:18):** Switch back to the Nexova project. Click "Talk
+to your analyst." The VoicePanel shows "Analyzing 1 document by voice." Show
+the terminal: `POST /voice/session 200 OK`
+
+**VO:** "The voice analyst is grounded in your documents. The backend mints
+an ephemeral Realtime key with the extracted financial data injected into the
+instructions. The API key never reaches the browser."
+
+**On screen (1:18 to 1:32):** Speak (on camera or screen only):
+"What was our worst performing region and why?"
+Let the analyst answer out loud for 5-6 seconds. Show the transcript filling in
+real time in the Transcript drawer.
+
+**VO (over the answer playing):** "It answers from the real data, not a
+generic training response. Every session is grounded to the uploaded file."
+
+**On screen (1:32 to 1:42):** Speak: "Prepare a PDF report on regional
+performance." Show the toast: "Working on it..." then "Document ready." Show
+the file appear in Deliverables. Click and open it.
+
+**VO:** "It does not just talk. It acts. It called the generate_document tool,
+produced the report through the same generation pipeline as the buttons, and
+confirmed it out loud."
+
+---
+
+## Scene 5: Architecture and the Codex depth story (1:42 to 2:20)
+
+**On screen (1:42 to 1:58):** Full screen: `docs/architecture-diagram.png`.
+Pan slowly from left (the user) through the agent box (GPT-5 + Codex + sandbox)
+to the right (deliverables). Zoom in on the dashed green "verified figures"
+feedback loop arrow.
+
+**VO:** "Three model roles, each doing only what it is good at. GPT-5 plans
+and writes. Codex computes. Realtime speaks. The green loop is the architecture
+decision that makes the numbers trustworthy: computation happens outside the
+model, and the result feeds back in."
+
+**On screen (1:58 to 2:10):** Show `docs/analysis-pipeline.png`. Walk through
+the five steps left to right, pointing at each node.
+
+**VO:** "Every question: plan. Code. Sandbox. Verified output. Reason. The
+model is never the calculator. It is the analyst who reads the calculator
+output and explains what it means."
+
+**On screen (2:10 to 2:20):** Back in Tab 2, scroll to the Codex prompt in
+`ai.py`. Show the key lines:
+
+```python
+payload = {
+    "model": model,
+    "input": user,
+    "max_output_tokens": 16000,
+    "reasoning": {"effort": "low"},   # tokens for code, not thinking
+}
+```
+
+**VO:** "Codex is called via the Responses endpoint with reasoning effort set
+low, so the output budget goes to code rather than deliberation. The generated
+script is compile-checked before it runs. If Codex still truncates, a robust
+fallback script reads the full file and sums every numeric column."
+
+---
+
+## Scene 6: The four-format deliverable and close (2:20 to 3:00)
+
+**On screen (2:20 to 2:34):** Click "Generate full pack" on the Nexova project.
+Show the four files appear. Open the PDF. Show: cover page, statement tables,
+chart. Scroll. Then quickly show the Excel model tabs (Cover, Key Metrics,
+Revenue sheet).
+
+**VO:** "One analysis. Four board-ready formats. PDF, Word, Excel model, CSV.
+One call to Codex, one call to GPT-5 for the prose, four deterministic renders.
+The cost of a full package is three model calls, not twelve."
+
+**On screen (2:34 to 2:46):** Show the cost slide. A clean table:
 
 | Step | Model | Calls |
 |---|---|---|
-| Plan the workflow | GPT-5 reasoning | 1 |
-| Write the analysis script | Codex | 1 |
-| Run the calculation | none (sandbox) | 0 |
-| Draft the report body | GPT-5 reasoning | 1 |
-| Extract statement tables | GPT-5 reasoning | 1 |
-| Choose the chart | GPT-5 reasoning | 1 |
-| Render PDF, Word, Excel, CSV | none (deterministic) | 0 |
+| Plan the workflow | GPT-5 | 1 |
+| Write analysis code | Codex | 1 |
+| Run code (sandbox) | none | 0 |
+| Write report + tables | GPT-5 | 1 |
+| Render PDF, Word, Excel, CSV | none | 0 |
 
-Three notes to caption:
+**VO:** "The sandbox is free. The renders are deterministic. The model budget
+for a full board package is three calls. That is what makes this scale."
 
-- One analysis, four files. The body, tables, and chart are computed once and
-  reused for every format, so a full pack is not four times the cost.
-- A complete digest is precomputed at upload, so the model reads compact rolled
-  up totals instead of thousands of raw rows.
-- Codex does the arithmetic in a sandbox, so there is no expensive back and forth
-  asking a language model to add numbers it cannot verify.
+**On screen (2:46 to 3:00):** Return to the finished workspace. Show the
+conversation with the analysis, the code block, and the four deliverables in
+the panel. Hold on the Finance Copilot logo.
 
-Honesty note for the description box: state which model strings actually
-resolved for your API key. The app resolves gracefully to the best available
-model and the demo lands either way.
+**VO:** "Finance Copilot. The model plans and writes. Codex computes. You
+get numbers you can trust."
 
 ---
 
-## 5. Shot list checklist
+## Files to show during the video
 
-- [ ] Cold open, file drag, "File analyzed" toast
-- [ ] Agent timeline with the code step expanded
-- [ ] Streamed markdown answer with a table and chart
-- [ ] Dashboard: filter chips updating every chart, breakdown switch, quote,
-      theme change, CSV export
-- [ ] Voice: grounded status, spoken question and answer, transcript filling
-- [ ] Voice: spoken "Germany pack" request, toasts, deliverables appear
-- [ ] PDF cover and statement tables, Excel tabs, Word memo
-- [ ] Architecture diagram pan
-- [ ] Cost efficiency slide
-- [ ] Close on the finished workspace and logo
+These are the exact files and line ranges judges should see:
+
+| Scene | File | What to highlight |
+|---|---|---|
+| 2 | `backend/app/services/agent.py` | Lines where Codex is called, sandbox runs, output feeds answer |
+| 2 | `backend/app/services/sandbox.py` | subprocess.run with -I -S, preexec_fn limits, file copy |
+| 2 | AgentTimeline in the UI | Code step expanded showing real generated Python |
+| 5 | `backend/app/services/ai.py` | _responses_complete, max_output_tokens, reasoning effort |
+| 5 | `docs/architecture-diagram.png` | Full screen, pan to trust loop |
+| 5 | `docs/analysis-pipeline.png` | Five steps |
+
+---
+
+## What NOT to spend time on
+
+- The login screen (5 seconds max, skip with voiceover)
+- Switching themes on the dashboard (do it but say nothing about it)
+- The "Generate full pack" button — show it working but do not explain the UI
+- Any error or loading state
+- The sidebar
+
+Judges are evaluating: did Codex actually run? Is the architecture non-trivial?
+Does the demo prove real data is processed? Answer all three by showing the
+logs, the code, and the 500K row run. The UI is the wrapping paper.

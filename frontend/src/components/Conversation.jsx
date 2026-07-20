@@ -29,9 +29,27 @@ export default function Conversation({ messages, live }) {
 
       {live && (
         <div className="space-y-4">
+          {/* Status bar: visible from the moment send is pressed until the
+              answer starts streaming. Shows a human label for each phase so
+              the user never sees a blank screen while waiting for Codex. */}
+          <AnimatePresence>
+            {!live.answering && !live.error && (
+              <motion.div
+                key="status"
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                <ThinkingBar status={live.status} />
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           {live.steps.length > 0 && (
             <AgentTimeline steps={live.steps} code={live.code} calc={live.calc} />
           )}
+
           {live.answering && (
             <MessageBlock
               role="assistant"
@@ -40,22 +58,40 @@ export default function Conversation({ messages, live }) {
               streaming
             />
           )}
+
           {live.error && (
             <div className="rounded-[12px] border border-error/20 bg-error/5 px-4 py-3 text-[14px] text-error">
               {live.error}
             </div>
           )}
-          {!live.answering && live.steps.length > 0 && (
-            <div className="flex items-center gap-1 pl-1 text-[14px] text-secondary">
-              Analyzing financial statements
-              <span className="dot">.</span>
-              <span className="dot">.</span>
-              <span className="dot">.</span>
-            </div>
-          )}
         </div>
       )}
       <div ref={endRef} />
+    </div>
+  );
+}
+
+// The animated status line. Shows from immediately after send until the answer
+// starts coming in. The label updates as each agent phase is entered, so the
+// user sees "Reading your documents…", then "Codex is writing the analysis
+// script…", then "Calculations verified…" rather than a static spinner.
+function ThinkingBar({ status }) {
+  const label = status || "Starting analysis...";
+  return (
+    <div className="flex items-center gap-3 pl-1">
+      {/* FC avatar matching the assistant bubble */}
+      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-[11px] font-600 text-white" style={{ fontWeight: 600 }}>
+        FC
+      </div>
+      <div className="flex items-center gap-2 text-[14px] text-secondary">
+        <span>{label}</span>
+        {/* Three animated dots, staggered */}
+        <span className="flex gap-[3px]">
+          <span className="dot h-1 w-1 rounded-full bg-muted" />
+          <span className="dot h-1 w-1 rounded-full bg-muted" />
+          <span className="dot h-1 w-1 rounded-full bg-muted" />
+        </span>
+      </div>
     </div>
   );
 }
